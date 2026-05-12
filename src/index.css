@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-primary-500: #FFE600;
+  --color-primary-600: #E0CB00;
+  --color-dark-900: #050816;
+  --color-dark-950: #020308;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply bg-dark-950 text-white font-sans antialiased selection:bg-primary-500/30 selection:text-white overflow-x-hidden;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  body {
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    position: relative;
+  }
+
+  /* Prevent horizontal scroll on mobile */
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  main,
+  section,
+  header,
+  footer {
+    max-width: 100%;
+  }
+
+  img,
+  canvas,
+  svg,
+  video {
+    max-width: 100%;
+  }
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(255, 230, 0, 0.45);
+}
+
+.box-glow {
+  box-shadow: 0 0 30px rgba(255, 230, 0, 0.15);
+}
+
+.box-glow-hover:hover {
+  box-shadow: 0 0 40px rgba(255, 230, 0, 0.3);
+}
+
+/* Hide scrollbar for smooth premium feel, or customize it */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020308;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Canvas optimizations for mobile */
+canvas {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Prevent text selection on mobile during scroll */
+@media (max-width: 768px) {
+  * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Allow text selection on inputs and textareas */
+  input, textarea {
+    -webkit-user-select: text;
+    -khtml-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
